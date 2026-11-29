@@ -13,7 +13,7 @@ Business Programming group project — Customer Support Ticket Web App
 ## Install dependencies
 
 ```bash
-pip install flask peewee
+pip install flask
 ```
 
 ## Run
