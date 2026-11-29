@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="ticket-header">
+    <div>
+
+        <h1>All Tickets</h1>
+        <p>View and manage all submitted support tickets.</p>
+    </div>
+
+    <a href="{{ url_for('create_ticket') }}" class="button-link">
+        + New Ticket
+    </a>
+</div>   
+
+<table class="ticket-table">
+    <thead>
+        <tr>
+            <th>Ticket ID</th>
+            <th>Subject</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        <tr>
+            <td>#001</td>
+            <td>Cannot log in</td>
+            <td>Open</td>
+            <td>View details</td>
+        </tr>
+
+        <tr>
+            <td>#002</td>
+            <td>Payment question</td>
+            <td>In Progress</td>
+            <td>View details</td>
+        </tr>
+
+        <tr>
+            <td>#003</td>
+            <td>Update account details</td>
+            <td>Resolved</td>
+            <td>View details</td>
+        </tr>
+    </tbody>
+</table>
+
+
+{% endblock %}
