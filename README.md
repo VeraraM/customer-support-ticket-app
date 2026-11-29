@@ -31,7 +31,7 @@ http://127.0.0.1:5000/
 ## Structure
 
 ```text
-relay/
+customer-support-ticket-app/
 ├── app.py
 ├── templates/
 │   ├── base.html
