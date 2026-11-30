@@ -8,7 +8,6 @@ app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///tickets.db'
 
 db.init_app(app)
 
-from tickets import Ticket
 
 @app.route("/")
 def welcome_page():
