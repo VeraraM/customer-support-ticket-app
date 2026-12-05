@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="ticket-header">
+    <div>
+        <h1>Ticket #{{ ticket.id }}</h1>
+        <p>View detailed information about this support request.</p>
+    </div>
+
+    <a href="{{ url_for('ticket_list') }}" class="button-link">
+        Back to all tickets
+    </a>
+</div>
+
+<table class="ticket-table">
+    <tbody>
+        <tr>
+            <th>Customer name</th>
+            <td>{{ ticket.name }}</td>
+        </tr>
+        <tr>
+            <th>Email</th>
+            <td>{{ ticket.email }}</td>
+        </tr>
+        <tr>
+            <th>Subject</th>
+            <td>{{ ticket.subject }}</td>
+        </tr>
+        <tr>
+            <th>Description</th>
+            <td>{{ ticket.description }}</td>
+        </tr>
+        <tr>
+            <th>Status</th>
+            <td>{{ ticket.status }}</td>
+        </tr>
+    </tbody>
+</table>
+
+{% endblock %}
