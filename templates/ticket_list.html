@@ -24,29 +24,20 @@
         </tr>
     </thead>
 
-    <tbody>
-        <tr>
-            <td>#001</td>
-            <td>Cannot log in</td>
-            <td>Open</td>
-            <td>View details</td>
-        </tr>
-
-        <tr>
-            <td>#002</td>
-            <td>Payment question</td>
-            <td>In Progress</td>
-            <td>View details</td>
-        </tr>
-
-        <tr>
-            <td>#003</td>
-            <td>Update account details</td>
-            <td>Resolved</td>
-            <td>View details</td>
-        </tr>
-    </tbody>
+<tbody>
+    {% for ticket in tickets %}
+    <tr>
+        <td>#{{ ticket.id }}</td>
+        <td>{{ ticket.subject }}</td>
+        <td>{{ ticket.status }}</td>
+        <td>View details</td>
+    </tr>
+    {% else %}
+    <tr>
+        <td colspan="4">No tickets submitted yet.</td>
+    </tr>
+    {% endfor %}
+</tbody>
 </table>
-
 
 {% endblock %}
