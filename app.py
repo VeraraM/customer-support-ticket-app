@@ -1,4 +1,4 @@
-from flask import Flask, render_template
+from flask import Flask, render_template, request, redirect, url_for
 from extensions import db
 from tickets import Ticket
 
@@ -14,9 +14,33 @@ def welcome_page():
     return render_template("welcome_page.html")
 
 
-@app.route("/create-ticket", methods=["GET"])
+@app.route("/create-ticket", methods=["GET", "POST"])
 def create_ticket():
-    return render_template("create_ticket.html")
+  if request.method == "POST":
+        name = request.form["name"].strip()
+        email = request.form["email"].strip()
+        subject = request.form["subject"].strip()
+        description = request.form["description"].strip()
+
+        if not name or not email or not subject or not description:
+            return render_template(
+                "create_ticket.html",
+                error="All fields are required."
+            )
+
+        new_ticket = Ticket(
+            name=name,
+            email=email,
+            subject=subject,
+            description=description
+        )
+
+        db.session.add(new_ticket)
+        db.session.commit()
+
+        return redirect(url_for("ticket_list"))
+
+  return render_template("create_ticket.html")
 
 
 @app.route("/tickets")
