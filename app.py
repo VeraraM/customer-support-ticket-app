@@ -49,6 +49,12 @@ def ticket_list():
     return render_template("ticket_list.html", tickets=tickets)
 
 
+@app.route("/tickets/<int:ticket_id>")
+def ticket_detail(ticket_id):
+    ticket = db.get_or_404(Ticket, ticket_id)
+    return render_template("ticket_detail.html", ticket=ticket)
+
+
 if __name__ == "__main__":
     with app.app_context():
         db.create_all()

@@ -30,7 +30,11 @@
         <td>#{{ ticket.id }}</td>
         <td>{{ ticket.subject }}</td>
         <td>{{ ticket.status }}</td>
-        <td>View details</td>
+        <td>
+            <a href="{{ url_for('ticket_detail', ticket_id=ticket.id) }}">
+                View details
+            </a>
+        </td>
     </tr>
     {% else %}
     <tr>
