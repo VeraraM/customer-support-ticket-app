@@ -45,7 +45,8 @@ def create_ticket():
 
 @app.route("/tickets")
 def ticket_list():
-    return render_template("ticket_list.html")
+    tickets = Ticket.query.all()
+    return render_template("ticket_list.html", tickets=tickets)
 
 
 if __name__ == "__main__":
