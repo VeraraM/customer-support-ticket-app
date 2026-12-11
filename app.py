@@ -55,6 +55,45 @@ def ticket_detail(ticket_id):
     return render_template("ticket_detail.html", ticket=ticket)
 
 
+@app.route("/tickets/<int:ticket_id>/edit", methods=["GET", "POST"])
+def edit_ticket(ticket_id):
+    ticket = db.get_or_404(Ticket, ticket_id)
+
+    if request.method == "POST":
+        name = request.form["name"].strip()
+        email = request.form["email"].strip()
+        subject = request.form["subject"].strip()
+        description = request.form["description"].strip()
+        status = request.form["status"].strip()
+
+        if not name or not email or not subject or not description:
+            return render_template(
+                "edit_ticket.html",
+                ticket=ticket,
+                error="All fields are required."
+            )
+
+        ticket.name = name
+        ticket.email = email
+        ticket.subject = subject
+        ticket.description = description
+        ticket.status = status
+
+        db.session.commit()
+
+        return redirect(url_for("ticket_detail", ticket_id=ticket.id))
+
+    return render_template("edit_ticket.html", ticket=ticket)
+
+@app.route("/tickets/<int:ticket_id>/delete", methods=["POST"])
+def delete_ticket(ticket_id):
+    ticket = db.get_or_404(Ticket, ticket_id)
+
+    db.session.delete(ticket)
+    db.session.commit()
+
+    return redirect(url_for("ticket_list"))
+
 if __name__ == "__main__":
     with app.app_context():
         db.create_all()
