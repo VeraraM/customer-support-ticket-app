@@ -55,6 +55,7 @@ def ticket_detail(ticket_id):
     return render_template("ticket_detail.html", ticket=ticket)
 
 
+
 @app.route("/tickets/<int:ticket_id>/edit", methods=["GET", "POST"])
 def edit_ticket(ticket_id):
     ticket = db.get_or_404(Ticket, ticket_id)
@@ -66,11 +67,20 @@ def edit_ticket(ticket_id):
         description = request.form["description"].strip()
         status = request.form["status"].strip()
 
+        allowed_statuses = ["Open", "In Progress", "Closed"]
+
         if not name or not email or not subject or not description:
             return render_template(
                 "edit_ticket.html",
                 ticket=ticket,
                 error="All fields are required."
+            )
+
+        if status not in allowed_statuses:
+            return render_template(
+                "edit_ticket.html",
+                ticket=ticket,
+                error="Invalid status. Please select Open, In Progress or Closed."
             )
 
         ticket.name = name
@@ -85,14 +95,6 @@ def edit_ticket(ticket_id):
 
     return render_template("edit_ticket.html", ticket=ticket)
 
-@app.route("/tickets/<int:ticket_id>/delete", methods=["POST"])
-def delete_ticket(ticket_id):
-    ticket = db.get_or_404(Ticket, ticket_id)
-
-    db.session.delete(ticket)
-    db.session.commit()
-
-    return redirect(url_for("ticket_list"))
 
 if __name__ == "__main__":
     with app.app_context():
