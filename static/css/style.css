@@ -72,18 +72,16 @@ h1 {
     flex-direction: column;
 }
 
-.create-ticket .button-link,
-.check-tickets .button-link {
-    margin-top: auto;
-}
-
 .create-ticket p:last-of-type,
 .check-tickets p:last-of-type {
     min-height: 50px;
 }
 
-button, 
+button,
 .button-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     background-color: #356B57; /* Dark green background */
     color: white;
     border: none;
@@ -96,6 +94,25 @@ button,
 
 .button-link {
     margin-left: auto;
+}
+
+.support-options .button-link {
+    margin-top: auto;
+}
+
+.form-actions .button-link {
+    margin-left: 0;
+}
+
+.form-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.secondary-button {
+    background-color: #6c757d;
 }
 
 .ticket-form {
@@ -174,27 +191,5 @@ button,
     border: 1px solid #dddddd;
     border-radius: 6px;
     font-family: Arial, sans-serif;
-    font-size: 14px;
-}
-
-.form-actions {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-top: 20px;
-}
-
-.delete-button {
-    background-color: #dc3545;
-    color: white;
-}
-
-.edit-button {
-    background-color: #356B57;
-    color: white;
-    border: none;
-    padding: 8px 12px;
-    border-radius: 5px;
-    cursor: pointer;
     font-size: 14px;
 }
