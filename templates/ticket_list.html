@@ -14,6 +14,22 @@
     </a>
 </div>   
 
+<div class="ticket-counter">
+    <label >Filter by status:</label>
+    <select id="ticket-status">
+        <option value="all">All tickets</option>
+        <option value="Open">Open</option>
+        <option value="In Progress">In Progress</option>
+        <option value="Resolved">Resolved</option>
+    </select>
+
+    <button type="button" onclick="updateTicketCount()">
+        Count Tickets
+    </button>
+
+    <p>Total tickets: <span id="ticket-count">0</span></p>
+</div>
+
 <table class="ticket-table">
     <thead>
         <tr>

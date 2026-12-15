@@ -95,6 +95,16 @@ def edit_ticket(ticket_id):
 
     return render_template("edit_ticket.html", ticket=ticket)
 
+@app.route("/api/ticket-count")
+def ticket_count():
+    status = request.args.get("status", "all")
+
+    if status == "all":
+        count = Ticket.query.count()
+    else:
+        count = Ticket.query.filter_by(status=status).count()
+
+    return {"count": count}
 
 if __name__ == "__main__":
     with app.app_context():

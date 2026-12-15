@@ -198,3 +198,21 @@ button,
     cursor: pointer;
     font-size: 14px;
 }
+
+.ticket-counter {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+#ticket-status {
+    padding: 10px;
+    border: 1px solid #dddddd;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+.ticket-counter p {
+    margin-left: auto;
+}
