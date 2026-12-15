@@ -116,7 +116,17 @@ button,
 .ticket-header {
     display: flex;
     align-items: center;
-    margin-bottom: 20px;
+    justify-content: center;
+}
+
+.ticket-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.ticket-title h1 {
+    margin: 0;
 }
 
 .ticket-table {
@@ -135,4 +145,56 @@ button,
 .ticket-table td {
     padding: 15px;
     border-bottom: 1px solid #dddddd;
+}
+
+.action-links  a{
+    text-decoration: none;
+    color: #000000;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-right: 15px;
+}
+
+.action-links a i {
+    color: #356B57;
+}
+
+.action-links a:hover {
+    text-decoration: underline;
+    color:#356B57
+}
+
+.ticket-form label {
+    font-weight: bold;
+}
+
+.ticket-form select {
+    padding: 12px;
+    border: 1px solid #dddddd;
+    border-radius: 6px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
+
+.form-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.delete-button {
+    background-color: #dc3545;
+    color: white;
+}
+
+.edit-button {
+    background-color: #356B57;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
 }
