@@ -46,15 +46,6 @@
         Save Changes
     </button>
 
-    <form method="POST"
-          action="{{ url_for('delete_ticket', ticket_id=ticket.id) }}"
-          onsubmit="return confirm('Are you sure you want to delete this ticket?');">
-
-        <button type="submit" class="delete-button">
-            <i class="fas fa-trash"></i>
-        </button>
-    </form>
-
 </div>
 
 {% endblock %}
