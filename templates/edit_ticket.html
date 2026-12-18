@@ -45,7 +45,9 @@
     <button type="submit" form="edit-form">
         Save Changes
     </button>
-
+    <a href="{{ url_for('ticket_detail', ticket_id=ticket.id) }}" class="button-link secondary-button">
+        Cancel
+    </a>
 </div>
 
 {% endblock %}
