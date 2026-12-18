@@ -6,7 +6,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Relay</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link
+          rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+/>
 </head>
+
+<script src="{{ url_for('static', filename='js/ticket_counter.js') }}"></script>
 
 <body>
     <div class="page-container">
@@ -15,6 +21,7 @@
             <p>SUPPORT PORTAL</p>
             <nav>
                 <a href="{{ url_for('welcome_page') }}">Home</a>
+                <a href="{{ url_for('create_ticket') }}">Create Ticket</a>
                 <a href="{{ url_for('ticket_list') }}">All tickets</a>
             </nav>
         </aside>

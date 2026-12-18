@@ -4,7 +4,9 @@
 
 <div class="ticket-header">
     <div>
-        <h1>Ticket #{{ ticket.id }}</h1>
+        <div class="ticket-title">
+            <h1>Ticket #{{ ticket.id }}</h1>
+        </div>
         <p>View detailed information about this support request.</p>
     </div>
 
@@ -37,5 +39,11 @@
         </tr>
     </tbody>
 </table>
+
+<div class="form-actions">
+    <a href="{{ url_for('edit_ticket', ticket_id=ticket.id) }}" class="button-link">
+        Edit ticket
+    </a>
+</div>
 
 {% endblock %}
