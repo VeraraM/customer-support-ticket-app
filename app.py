@@ -25,8 +25,12 @@ def create_ticket():
         if not name or not email or not subject or not description:
             return render_template(
                 "create_ticket.html",
-                error="All fields are required."
-            )
+                error="All fields are required.",
+                name=name,
+                email=email,
+                subject=subject,
+                description=description
+        )
 
         new_ticket = Ticket(
             name=name,

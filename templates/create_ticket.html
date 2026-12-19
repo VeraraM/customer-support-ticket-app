@@ -9,10 +9,10 @@
 {% endif %}
 
 <form method="POST" class="ticket-form">
-    <input type="text" name="name" placeholder="Your name" required>
-    <input type="email" name="email" placeholder="Your email" required>
-    <input type="text" name="subject" placeholder="Subject" required>
-    <textarea name="description" placeholder="Describe your issue" required></textarea>
+    <input type="text" name="name" placeholder="Your name" value="{{ name|default('') }}" required>
+    <input type="email" name="email" placeholder="Your email" value="{{ email|default('') }}" required>
+    <input type="text" name="subject" placeholder="Subject" value="{{ subject|default('') }}" required>
+    <textarea name="description" placeholder="Describe your issue" required>{{ description|default('') }}</textarea>
     <div class="form-actions">
         <button type="submit">Create Ticket</button>
         <a href="{{ url_for('welcome_page') }}" class="button-link secondary-button">Cancel</a>
