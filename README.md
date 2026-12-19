@@ -286,10 +286,10 @@ The application is intended for local demonstration and testing rather than prod
 
 ## AI Usage
 
-AI tools were used very rarely during the project, mainly for small tasks and technical help.
+AI tools were used during the project mainly to verify our approach and understanding of the tasks, clarify programming concepts, and support our learning process.
 
-Most of the project, including development, testing, and documentation, was done independently by the team members.
+Most of the project, including development, testing, and documentation, was completed independently by the team members.
 
-Any AI suggestions were checked and changed if needed.
+Any AI-generated suggestions or explanations were reviewed and adapted as needed.
 
-A short statement about AI use will be included in the final project report.
+A brief statement outlining this AI usage will be included in the final project report.
