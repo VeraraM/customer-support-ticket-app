@@ -284,6 +284,8 @@ The application uses basic input validation. More comprehensive server-side vali
 
 The application is intended for local demonstration and testing rather than production use.
 
+Each local installation uses its own SQLite database. Tickets are not shared or synchronized between separate installations.
+
 ## AI Usage
 
 AI tools were used during the project mainly to verify our approach and understanding of the tasks, clarify programming concepts, and support our learning process.
